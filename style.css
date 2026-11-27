@@ -1,0 +1,106 @@
+:root {
+  --bg: #0f1115;
+  --surface: #171b22;
+  --text: #f3f5f8;
+  --muted: #9aa4b2;
+  --border: #262d38;
+  --accent: #a3e635;
+  --accent-ink: #0f1408;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f8f9fb;
+    --surface: #ffffff;
+    --text: #14181f;
+    --muted: #5a6472;
+    --border: #e3e7ee;
+    --accent: #4d7c0f;
+    --accent-ink: #ffffff;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 20px 72px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+nav a:hover, nav a.active {
+  color: var(--text);
+}
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin: 0 0 12px;
+}
+h2 {
+  font-size: 1.2rem;
+  margin: 32px 0 10px;
+  letter-spacing: -0.01em;
+}
+p { margin: 0 0 14px; color: var(--text); }
+.lead { font-size: 1.1rem; color: var(--muted); margin-bottom: 28px; }
+.meta { font-size: 0.9rem; color: var(--muted); margin-bottom: 28px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin: 20px 0;
+}
+ul { padding-left: 20px; margin: 0 0 16px; }
+li { margin-bottom: 8px; }
+a { color: var(--accent); }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0 8px 8px 0;
+}
+footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--muted);
+}
