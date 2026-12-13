@@ -22,20 +22,33 @@
 
     <div class="card">
       <h2 style="margin-top:0;">Contact</h2>
-      <!-- TODO: Replace placeholder email before publishing publicly -->
-      <p style="margin:0;">Email: <a href="mailto:support@example.com">support@example.com</a> (placeholder — update before public release)</p>
+      <p style="margin:0;">Email: <a href="mailto:support@talikoapp.com">support@talikoapp.com</a></p>
     </div>
 
     <h2>Frequently Asked Questions</h2>
 
-    <p><strong>How do I restore my one-time unlock on a new iPhone?</strong><br />
-    Open Taliko, go to the unlock screen, and tap <em>Restore Purchases</em> while signed into the same Apple Account used for the original purchase.</p>
+    <p><strong>Which unlock should I choose?</strong></p>
+    <ul>
+      <li><strong>Single, $9.99:</strong> a one-time unlock for your Apple Account.</li>
+      <li><strong>Family, $14.99:</strong> a one-time unlock shared with up to five other members of your Apple Family Sharing group.</li>
+      <li><strong>Family Upgrade, $4.99:</strong> for people who already bought Single and want to share it with their family.</li>
+    </ul>
+    <p>Prices are US prices. Apple sets local prices in other countries. None of these is a subscription. Exercise tracking is free and needs no unlock.</p>
+
+    <p><strong>How do I restore my unlock?</strong><br />
+    Tap <em>Restore Purchases</em> in Settings while signed in to the same Apple Account. Family members get access automatically through Family Sharing.</p>
 
     <p><strong>How do I back up or move my data to a new device?</strong><br />
     Open Settings in Taliko and export a backup file. Save it to Files, iCloud Drive, or AirDrop it to your new device, then use <em>Import Backup</em> inside Taliko to restore everything.</p>
 
-    <p><strong>Does food search work without internet?</strong><br />
-    Yes. Taliko's USDA food database, restaurant items, and barcode lookup all run locally on your iPhone with no internet connection required.</p>
+    <p><strong>Does food search work offline?</strong><br />
+    Yes. The food database and barcode lookup run on your device, with no internet needed. Food data comes from the USDA FoodData Central and Open Food Facts (see <a href="#data-sources">Data Sources</a>).</p>
+
+    <p><strong>Is Photo Guess accurate?</strong><br />
+    Photo Guess is a quick suggestion, not a measurement. Always check the food and portion before saving.</p>
+
+    <p><strong>Does Taliko use my location?</strong><br />
+    Only during a live walk that you start, to map your route and distance. It stays on your device unless you choose to back it up or export it.</p>
 
     <p><strong>Does Taliko use Apple Health?</strong><br />
     The iPhone app never touches Apple Health. On Apple Watch, timed walks show live heart rate on-device, and saving a walk to Apple Health is optional and turned off by default.</p>
@@ -43,7 +56,17 @@
     <p><strong>How do I report a bug or request a feature?</strong><br />
     Send an email with your iOS version, device model, and a short description of what happened. Because Taliko has no tracking or telemetry, screenshots and steps to reproduce are always helpful.</p>
 
-    <footer>&copy; 2026 Taliko. All rights reserved.</footer>
+    <h2 id="data-sources">Data Sources</h2>
+    <ul>
+      <li>Food data from <a href="https://fdc.nal.usda.gov">USDA FoodData Central</a> (public domain).</li>
+      <li>Product data from <a href="https://world.openfoodfacts.org">Open Food Facts</a>, available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>. The extract used in Taliko is available free here: <a href="https://github.com/Clashizard/taliko-site/releases/tag/food-data-2026-10-28">Taliko food data, October 28, 2026</a>.</li>
+      <li>A small number of candy entries list Nutrition Facts published by the brands on their own websites (Hershey, Twix, Snickers and Mars Wrigley) or as shown on retailer product pages (Kroger, Stop & Shop and Martin's). Brand and product names belong to their owners and are used only to identify the products. Taliko isn't affiliated with or endorsed by any brand or store. Recipes change, so check the package if something looks off.</li>
+    </ul>
+
+    <h2>Health notice</h2>
+    <p>Taliko is a personal tracking tool for general wellness. It is not a medical device and does not diagnose, treat or prevent any condition. Talk to a doctor before starting a new exercise or diet program, and don't rely on Taliko in an emergency.</p>
+
+    <footer>&copy; 2026 Erik Auriemma. Taliko&trade; is a trademark of Erik Auriemma.</footer>
   </div>
 </body>
 </html>
