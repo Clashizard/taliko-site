@@ -1,22 +1,12 @@
 :root {
-  --bg: #0f1115;
-  --surface: #171b22;
+  color-scheme: dark;
+  /* --bg matches the edges of the hero artwork, so the phones melt into the page */
+  --bg: #07090b;
+  --surface: #11161a;
   --text: #f3f5f8;
   --muted: #9aa4b2;
-  --border: #262d38;
+  --border: #232b32;
   --accent: #a3e635;
-  --accent-ink: #0f1408;
-}
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f8f9fb;
-    --surface: #ffffff;
-    --text: #14181f;
-    --muted: #5a6472;
-    --border: #e3e7ee;
-    --accent: #4d7c0f;
-    --accent-ink: #ffffff;
-  }
 }
 * { box-sizing: border-box; }
 body {
@@ -30,25 +20,27 @@ body {
 .wrap {
   max-width: 720px;
   margin: 0 auto;
-  padding: 40px 20px 72px;
+  padding: 28px 20px 72px;
 }
 header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 24px;
+  padding-bottom: 20px;
   margin-bottom: 32px;
   border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
 }
 .brand {
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 4px;
   text-decoration: none;
 }
+.brand picture { display: flex; }
+.brand img { width: auto; height: 44px; }
+.brand picture + picture img { height: 36px; }
 nav {
   display: flex;
   gap: 18px;
@@ -63,6 +55,49 @@ nav a {
 nav a:hover, nav a.active {
   color: var(--text);
 }
+nav a.active {
+  box-shadow: 0 2px 0 var(--accent);
+}
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.hero { text-align: center; }
+.hero .wrap {
+  position: relative;
+  z-index: 1;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.wrap:has(+ .hero) { padding-bottom: 0; }
+.hero + .wrap { padding-top: 8px; }
+.lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.lockup picture { display: flex; }
+.lockup img { width: clamp(68px, 21vw, 132px); height: auto; }
+.lockup picture + picture img { width: clamp(176px, 55vw, 344px); }
+.hero h1 { font-size: clamp(2rem, 6.4vw, 3rem); text-wrap: balance; }
+.hero .lead { max-width: 620px; margin: 0 auto; text-wrap: pretty; }
+/* The top of the artwork is empty glow, so it tucks up behind the tagline.
+   The masks fade all four edges into the page. */
+.phones {
+  display: block;
+  width: 100%;
+  max-width: 1400px;
+  height: auto;
+  margin: clamp(-110px, -8vw, -48px) auto 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 24%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 24%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+.pills { text-align: center; margin-bottom: 28px; }
 h1 {
   font-size: 2rem;
   line-height: 1.2;
@@ -86,6 +121,7 @@ p { margin: 0 0 14px; color: var(--text); }
 }
 ul { padding-left: 20px; margin: 0 0 16px; }
 li { margin-bottom: 8px; }
+li::marker { color: var(--accent); }
 a { color: var(--accent); }
 .pill {
   display: inline-block;
@@ -95,7 +131,7 @@ a { color: var(--accent); }
   border: 1px solid var(--border);
   color: var(--muted);
   font-size: 0.85rem;
-  margin: 0 8px 8px 0;
+  margin: 0 4px 8px;
 }
 footer {
   margin-top: 56px;
@@ -103,4 +139,11 @@ footer {
   border-top: 1px solid var(--border);
   font-size: 0.88rem;
   color: var(--muted);
+}
+@media (max-width: 640px) {
+  .phones {
+    margin-top: 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 90%, transparent);
+  }
 }

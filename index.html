@@ -5,23 +5,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Taliko — Private Health &amp; Food Tracker</title>
   <meta name="description" content="A calm, offline-first health, workout, weight, and food tracker for iPhone and Apple Watch. No account, no ads, no subscription." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Taliko" />
+  <meta property="og:url" content="https://talikoapp.com/" />
+  <meta property="og:title" content="Taliko — Private Health &amp; Food Tracker" />
+  <meta property="og:description" content="A calm, offline-first health, workout, weight, and food tracker for iPhone and Apple Watch. No account, no ads, no subscription." />
+  <meta property="og:image" content="https://talikoapp.com/images/taliko-social-1200x628.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="628" />
+  <meta property="og:image:alt" content="Taliko logo and wordmark above a row of iPhone screenshots" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://talikoapp.com/images/taliko-social-1200x628.jpg" />
+  <meta name="theme-color" content="#07090b" />
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="index.html">Taliko</a>
+      <a class="brand" href="index.html">
+        <picture>
+          <source srcset="images/taliko-logo.webp" type="image/webp" />
+          <img src="images/taliko-logo.png" width="320" height="320" alt="Taliko" />
+        </picture>
+      </a>
       <nav>
         <a class="active" href="index.html">Overview</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="support.html">Support</a>
       </nav>
     </header>
+  </div>
 
-    <h1>Track your health. Own your data.</h1>
-    <p class="lead">Taliko is a fast, offline-first health, workout, weight, and food tracker for iPhone and Apple Watch — built with zero accounts, zero ads, and zero subscriptions.</p>
+  <div class="hero">
+    <div class="wrap">
+      <div class="lockup">
+        <picture>
+          <source srcset="images/taliko-logo.webp" type="image/webp" />
+          <img src="images/taliko-logo.png" width="320" height="320" alt="Taliko logo, a glowing green leaf with a heartbeat line" />
+        </picture>
+        <picture>
+          <source srcset="images/taliko-wordmark.webp" type="image/webp" />
+          <img src="images/taliko-wordmark.png" width="700" height="227" alt="Taliko" />
+        </picture>
+      </div>
+      <h1>Track your health. Own your data.</h1>
+      <p class="lead">Taliko is a fast, offline-first health, workout, weight, and food tracker for iPhone and Apple Watch — built with zero accounts, zero ads, and zero subscriptions.</p>
+    </div>
+    <picture>
+      <source media="(max-width: 640px)" srcset="images/taliko-phones-mobile.webp" type="image/webp" width="1200" height="841" />
+      <source srcset="images/taliko-phones-1400.webp 1400w, images/taliko-phones-2400.webp 2400w" sizes="(max-width: 1400px) 100vw, 1400px" type="image/webp" />
+      <img class="phones" src="images/taliko-phones-2400.jpg" width="2400" height="1029" fetchpriority="high" alt="Taliko on iPhone, with the home dashboard in the center and other app screens fanned out on both sides" />
+    </picture>
+  </div>
 
-    <div>
+  <div class="wrap">
+    <div class="pills">
       <span class="pill">Stored on Your Device</span>
       <span class="pill">No Account Required</span>
       <span class="pill">No Subscription</span>
