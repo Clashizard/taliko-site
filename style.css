@@ -9,6 +9,9 @@
   --accent: #a3e635;
 }
 * { box-sizing: border-box; }
+html, body { overflow-x: hidden; }
+img { max-width: 100%; }
+.hero picture { display: block; }
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
