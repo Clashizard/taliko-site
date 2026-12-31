@@ -22,6 +22,8 @@
   <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
   <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="devices.css?v=1" />
+  <script src="devices.js?v=1" defer></script>
 </head>
 <body>
   <div class="wrap">
@@ -52,11 +54,16 @@
       <!-- e.g. <a class="store-badge" href="REAL_APP_STORE_URL">Get Taliko on the App Store</a> -->
       <span class="store-badge">Coming soon to the App Store</span>
     </div>
-    <picture>
-      <source media="(max-width: 640px)" srcset="images/taliko-phones-mobile.webp" type="image/webp" width="1200" height="841" />
-      <source srcset="images/taliko-phones-1400.webp 1400w, images/taliko-phones-2400.webp 2400w" sizes="(max-width: 1400px) 100vw, 1400px" type="image/webp" />
-      <img class="phones" style="width:100%;max-width:1400px;height:auto" src="images/taliko-phones-2400.jpg" width="2400" height="1029" fetchpriority="high" alt="Taliko on iPhone, with the home dashboard in the center and other app screens fanned out on both sides" />
-    </picture>
+<figure class="devices">
+    <div class="stage" role="group" aria-label="Taliko on iPhone, iPhone Duo and Apple Watch">
+      <div class="device duo-closed" data-name="Food on a closed iPhone Duo"><img src="images/3d/duo-food.webp" width="700" height="1018" alt="Taliko Food on a closed iPhone Duo" loading="lazy" decoding="async"></div>
+      <div class="device iphone first" data-name="logging a workout on iPhone"><img src="images/3d/workout.webp" width="660" height="1434" alt="Logging a workout in Taliko on iPhone" loading="lazy" decoding="async"></div>
+      <div class="device duo-open" data-name="Home on an open iPhone Duo"><img src="images/3d/duo-home.webp" width="1400" height="985" alt="Taliko Home on an open iPhone Duo, two panes side by side" loading="lazy" decoding="async"></div>
+      <div class="device iphone second" data-name="Your Week in Data on iPhone"><img src="images/3d/week-in-data.webp" width="660" height="1434" alt="Taliko Your Week in Data screen on iPhone" loading="lazy" decoding="async"></div>
+      <div class="device watch" data-name="Today on Apple Watch"><img src="images/3d/watch-today.webp" width="416" height="496" alt="Taliko Today on Apple Watch, with the habit score and one-tap logging" loading="lazy" decoding="async"></div>
+    </div>
+    <figcaption><span class="stage-note">Select a device for a closer look.</span> Real Taliko screens from the App Store listing on iPhone, iPhone&nbsp;Duo and Apple&nbsp;Watch, shown with demo data. Taliko is a personal tracking tool, not a medical device.</figcaption>
+  </figure>
   </div>
 
   <div class="wrap">
