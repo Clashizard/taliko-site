@@ -181,21 +181,22 @@
 
     /* ---------- The set leans toward the pointer. On touch screens, or with reduced motion, it holds still ---------- */
     const glares = [...world.querySelectorAll('.glare')], pointer = { x: 0, y: 0 };
-    let now = { yaw: 0, pitch: -8 }, goal = { ...now }, raf = 0;
+    let now = { yaw: 0, pitch: -8, depth: 0 }, goal = { ...now }, raf = 0;
     const show = () => {
-      const lean = `rotateX(${now.pitch.toFixed(3)}deg) rotateY(${now.yaw.toFixed(3)}deg)`;
+      // The set turns around the chosen device, so that one stays in the middle however far it has come forward.
+      const lean = `translateZ(${now.depth.toFixed(3)}em) rotateX(${now.pitch.toFixed(3)}deg) rotateY(${now.yaw.toFixed(3)}deg) translateZ(${(-now.depth).toFixed(3)}em)`;
       world.style.transform = lean; ground.style.transform = `${lean} translateY(var(--floor)) rotateX(90deg)`;
       lanes.style.transform = `translate3d(${(now.yaw * -0.11).toFixed(3)}em, 0, 0)`;      // the wall is farther away, so it slides the other way
       for (const g of glares) g.style.opacity = (0.72 - now.yaw * 0.04).toFixed(3);      // glass catches more light as it turns to the lamp on the left
     };
     const step = () => {
-      const a = goal.yaw - now.yaw, b = goal.pitch - now.pitch;
-      if (still.matches || Math.hypot(a, b) < 0.02) { now = { ...goal }; raf = 0; show(); return; }
-      now.yaw += a * 0.07; now.pitch += b * 0.07; show(); raf = requestAnimationFrame(step);
+      const a = goal.yaw - now.yaw, b = goal.pitch - now.pitch, c = goal.depth - now.depth;
+      if (still.matches || Math.hypot(a, b, c / 5) < 0.02) { now = { ...goal }; raf = 0; show(); return; }
+      now.yaw += a * 0.07; now.pitch += b * 0.07; now.depth += c * 0.07; show(); raf = requestAnimationFrame(step);
     };
     const aim = () => {
-      const reach = chosen ? 0.6 : 1;
-      goal = { yaw: pointer.x * 7 * reach, pitch: (chosen ? 0 : -8) - pointer.y * 3 * reach };
+      const reach = chosen ? 0.6 : 1, depth = chosen ? parseFloat(getComputedStyle(chosen).getPropertyValue('--near')) || 0 : 0;
+      goal = { yaw: pointer.x * 7 * reach, pitch: chosen ? pointer.y * -0.9 : -8 - pointer.y * 3, depth };
       if (!raf) raf = requestAnimationFrame(step);
     };
     stage.addEventListener('pointermove', e => {
