@@ -119,7 +119,9 @@
   };
 
   /* ---------- Put the set together ---------- */
-  if (stage && CSS.supports('transform-style', 'preserve-3d')) {
+  let built = false;
+  const build = () => {
+    built = true;
     const world = document.createElement('div'), ground = document.createElement('div'); world.className = 'world'; ground.className = 'ground';
     const devices = [...stage.querySelectorAll('.device')], shades = new Map();
     stage.append(ground, world); stage.classList.add('is-3d');
@@ -212,5 +214,15 @@
       const first = new IntersectionObserver(([e]) => { if (e.isIntersecting) { first.disconnect(); aim(); } }, { threshold: 0.25 });
       first.observe(stage);
     }
+  };
+
+  /* ---------- Start once the styles are in ----------
+     The shapes are worked out from --ry and --x in devices.css. Safari can run this file before its style sheets have arrived,
+     and the devices would then come out without sides, rims and buttons. So wait until those values can be read. */
+  if (stage && CSS.supports('transform-style', 'preserve-3d')) {
+    const styled = () => [...stage.querySelectorAll('.device')].every(d => Number.isFinite(parseFloat(getComputedStyle(d).getPropertyValue('--ry'))));
+    const start = () => { if (!built && styled()) build(); };
+    start();
+    if (!built) { for (const sheet of document.querySelectorAll('link[rel="stylesheet"]')) sheet.addEventListener('load', start); addEventListener('load', start); }
   }
 }
